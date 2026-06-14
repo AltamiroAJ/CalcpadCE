@@ -30,7 +30,9 @@ namespace PyCalcpad
             else if (string.Equals(outputFileName, "html", StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(outputFileName, "htm", StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(outputFileName, "docx", StringComparison.OrdinalIgnoreCase) ||
-                     string.Equals(outputFileName, "pdf", StringComparison.OrdinalIgnoreCase))
+                     string.Equals(outputFileName, "pdf", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(outputFileName, "tex", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(outputFileName, "latex", StringComparison.OrdinalIgnoreCase))
                 outputFileName = Path.ChangeExtension(inputFileName, "." + outputFileName);
 
             var ext = Path.GetExtension(outputFileName);
@@ -65,6 +67,8 @@ namespace PyCalcpad
                 converter.ToOpenXml(htmlResult, outputFileName, parser.OpenXmlExpressions);
             else if (ext == ".pdf")
                 converter.ToPdf(htmlResult, outputFileName);
+            else if (ext == ".tex" || ext == ".latex")
+                converter.ToTeX(htmlResult, outputFileName);
             else
                 return false;
 

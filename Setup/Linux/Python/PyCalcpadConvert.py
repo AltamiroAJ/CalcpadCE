@@ -15,7 +15,7 @@ docsPath = path.expanduser(r"~")
 inputFileName = docsPath + r"/calcpad/Examples/Mechanics/Structural Analysis/Continuous beam/Continuous beam.txt"
 print("Convert CalcpadCE worksheets with Python + PyCalcpad.")
 print("Input file: '" + inputFileName + "'.")
-ext = input("Enter the extension of the output file (docx, html, pdf): ")
+ext = input("Enter the extension of the output file (docx, html, pdf, tex): ")
 print("Converting the example file: '" + inputFileName + "' to '" + ext + "'...")
 parser.Convert(inputFileName, ext)
 

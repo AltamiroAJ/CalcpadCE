@@ -361,7 +361,9 @@ namespace Calcpad.Cli
             else if (string.Equals(outFile, "html") ||
                      string.Equals(outFile, "htm") ||
                      string.Equals(outFile, "docx") ||
-                     string.Equals(outFile, "pdf"))
+                     string.Equals(outFile, "pdf") ||
+                     string.Equals(outFile, "tex") ||
+                     string.Equals(outFile, "latex"))
                 outFile = Path.ChangeExtension(fileName, "." + outFile);
 
             var ext = Path.GetExtension(outFile);
@@ -397,6 +399,8 @@ namespace Calcpad.Cli
                     converter.ToOpenXml(htmlResult, outFile, parser.OpenXmlExpressions);
                 else if (ext == ".pdf")
                     converter.ToPdf(htmlResult, outFile);
+                else if (ext == ".tex" || ext == ".latex")
+                    converter.ToTeX(htmlResult, outFile);
                 else
                     WriteErrorAndWait(Messages.InvalidOutputExtensionMustBeHtmlDocxOrPdf);
 
